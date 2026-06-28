@@ -1,0 +1,25 @@
+/*--------------------------------------------------------------
+ * File: main.c
+ * Target: STM32H743ZI Discovery Board
+ * Purpose: Verify complete boot process with LED blink
+ *--------------------------------------------------------------*/
+
+#include "stm32h7xx.h"
+
+int main(void)
+{
+    /* Step 1: Enable GPIOB clock */
+    RCC->AHB4ENR |= RCC_AHB4ENR_GPIOBEN;
+
+    /* Step 2: Configure PB0 as output (LED pin) */
+    GPIOB->MODER &= ~(3U << (0 * 2));  /* Clear mode bits */
+    GPIOB->MODER |=  (1U << (0 * 2));  /* Set mode = output */
+
+    /* Step 3: Blink LED forever */
+    while (1)
+    {
+        GPIOB->ODR ^= (1U << 0);        /* Toggle PB0 */
+        // for (volatile uint32_t i = 0; i < 1000000; i++) /* Delay */
+        for (volatile uint32_t i = 0; i < 1000000; i++); /* Delay */
+    }
+}
